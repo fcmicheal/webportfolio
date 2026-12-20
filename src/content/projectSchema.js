@@ -40,6 +40,7 @@ export function validateProject(data, filename) {
     "date",
     "tags",
     "featured",
+    "type",
     "role",
     "stack",
     "liveUrl",
@@ -78,6 +79,9 @@ export function validateProject(data, filename) {
   if (Object.hasOwn(data, "featured") && typeof data.featured !== "boolean") {
     fail(filename, "featured must be a boolean");
   }
+  if (Object.hasOwn(data, "type") && !["web-app", "api", "mobile", "library", "open-source"].includes(data.type)) {
+    fail(filename, "type must be web-app, api, mobile, library or open-source");
+  }
   if (Object.hasOwn(data, "role") && (typeof data.role !== "string" || data.role.trim() === "")) {
     fail(filename, "role must be a non-empty string");
   }
@@ -113,6 +117,7 @@ export function validateProject(data, filename) {
     date: data.date,
     tags: Object.freeze([...data.tags]),
     featured: data.featured ?? false,
+    ...(Object.hasOwn(data, "type") ? { type: data.type } : {}),
     ...(Object.hasOwn(data, "role") ? { role: data.role.trim() } : {}),
     ...(Object.hasOwn(data, "stack") ? { stack: Object.freeze(data.stack.map((item) => item.trim())) } : {}),
     ...(Object.hasOwn(data, "liveUrl") ? { liveUrl: data.liveUrl } : {}),

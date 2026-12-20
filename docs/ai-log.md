@@ -21,10 +21,10 @@ Fill in one entry per prompt, under the build it belongs to. If you send a secon
 - **What was wrong with it (or "nothing"), and what I changed:** Kept the existing project loader, validator and Markdown behavior unchanged; no existing feature needed replacement.
 
 ## Build 4: Home, Projects, About and résumé
-**Name:**
-- **What I asked:**
-- **What came back:**
-- **What was wrong with it (or "nothing"), and what I changed:**
+**Name:** Micheal Obebe
+- **What I asked:** Implement Build 4 home, projects, about and résumé features from the written prompt.
+- **What came back:** Added site content validation, project types and filtering, the three page renderers, a browser project filter, résumé handling, and automated tests.
+- **What was wrong with it (or "nothing"), and what I changed:** Kept existing loaders and detail rendering intact, added Build 4 behavior through the existing build pipeline, and surfaced validation and résumé failures as explicit content errors.
 
 ## Build 5: Case studies, images and notes
 **Name:**

@@ -5,6 +5,7 @@ summary: A collaborative task board for small teams to plan work and review deli
 date: 2026-11-12
 tags: [node, sql, accessibility]
 featured: true
+type: web-app
 role: Backend developer
 stack: [node, sql, javascript]
 repoUrl: https://github.com/example/team-task-board

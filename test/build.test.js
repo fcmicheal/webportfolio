@@ -35,6 +35,8 @@ test("V10: valid project produces home, project index and detail pages", async (
   const outDir = path.join(root, "dist");
   await writeProject(contentDir, "test.md", validFields(), "\n## Overview\n\nA useful project.");
   await mkdir(publicDir, { recursive: true });
+  await mkdir(path.join(publicDir, "files"), { recursive: true });
+  await writeFile(path.join(publicDir, "files", "resume.pdf"), Buffer.alloc(122880), "utf8");
   await writeFile(path.join(publicDir, "asset.txt"), "copied", "utf8");
 
   await build({ contentDir, publicDir, outDir });
@@ -90,9 +92,12 @@ test("V10: raw script text is escaped in the built detail page", async (t) => {
   const root = await tempDirectory();
   t.after(() => rm(root, { recursive: true, force: true }));
   const contentDir = path.join(root, "content");
+  const publicDir = path.join(root, "public");
   const outDir = path.join(root, "dist");
+  await mkdir(path.join(publicDir, "files"), { recursive: true });
+  await writeFile(path.join(publicDir, "files", "resume.pdf"), Buffer.alloc(122880), "utf8");
   await writeProject(contentDir, "test.md", validFields(), "\n<script>alert(1)</script>");
-  await build({ contentDir, publicDir: path.join(root, "missing-public"), outDir });
+  await build({ contentDir, publicDir, outDir });
   const detail = await readFile(path.join(outDir, "projects", "test-project", "index.html"), "utf8");
   assert.match(detail, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.doesNotMatch(detail, /<script>/);

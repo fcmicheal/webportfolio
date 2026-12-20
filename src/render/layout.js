@@ -1,6 +1,6 @@
 import { escapeHtml } from "./escape.js";
 
-export function pageShell({ title, description = "", body = "" }) {
+export function pageShell({ title, description = "", body = "", extraScripts = "" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -22,6 +22,7 @@ export function pageShell({ title, description = "", body = "" }) {
       <nav class="site-menu" id="site-menu" data-menu data-open="false" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
         <button class="button" type="button" data-theme-toggle>Theme</button>
       </nav>
     </div>
@@ -36,6 +37,7 @@ ${body}
   </footer>
   <script type="module" src="/js/nav.js"></script>
   <script type="module" src="/js/theme-toggle.js"></script>
+${extraScripts}
 </body>
 </html>
 `;
