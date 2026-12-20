@@ -33,7 +33,7 @@ export async function loadProjects(directory = "content/projects") {
       throw new ContentError("NOT_FOUND", `Could not read project file: ${error.message}`, filename);
     }
 
-    const { data } = parseFrontMatter(text, filename);
+    const { data, body } = parseFrontMatter(text, filename);
     const project = validateProject(data, filename);
 
     if (slugs.has(project.slug)) {
@@ -44,7 +44,7 @@ export async function loadProjects(directory = "content/projects") {
       );
     }
     slugs.set(project.slug, filename);
-    projects.push(project);
+    projects.push(Object.freeze({ ...project, body }));
   }
 
   return Object.freeze(projects);
