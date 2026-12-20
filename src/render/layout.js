@@ -8,21 +8,34 @@ export function pageShell({ title, description = "", body = "" }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
 </head>
 <body>
-  <header>
-    <nav aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="/projects/">Projects</a>
-    </nav>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="/">Developer Portfolio</a>
+      <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <nav class="site-menu" id="site-menu" data-menu data-open="false" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <button class="button" type="button" data-theme-toggle>Theme</button>
+      </nav>
+    </div>
   </header>
-  <main>
+  <main class="container section">
 ${body}
   </main>
-  <footer>
-    <p>&copy; Developer Portfolio</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Developer Portfolio</p>
+    </div>
   </footer>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/theme-toggle.js"></script>
 </body>
 </html>
 `;

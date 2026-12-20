@@ -1,0 +1,43 @@
+.button,
+.menu-button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button:hover,
+.menu-button:hover {
+  border-color: var(--color-accent);
+}
+
+.card {
+  min-width: 0;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+}
