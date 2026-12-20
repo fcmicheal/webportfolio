@@ -15,10 +15,10 @@ Fill in one entry per prompt, under the build it belongs to. If you send a secon
 - **What was wrong with it (or "nothing"), and what I changed:** Kept existing Build 1 content validation and loading behavior intact, and preserved the project body as validated content for detail rendering.
 
 ## Build 3: Design system, layout, theme, dev server
-**Name:**
-- **What I asked:**
-- **What came back:**
-- **What was wrong with it (or "nothing"), and what I changed:**
+**Name:** Micheal Obebe
+- **What I asked:** Implement the Build 3 architecture diagrams, design tokens and CSS, responsive layout and mobile navigation, theme persistence, dev server, and tests.
+- **What came back:** Added tokenized light/dark themes, external theme initialization and toggle modules, mobile menu behavior, responsive CSS, a node:http server, documentation, and Build 3 tests.
+- **What was wrong with it (or "nothing"), and what I changed:** Kept the existing project loader, validator and Markdown behavior unchanged; no existing feature needed replacement.
 
 ## Build 4: Home, Projects, About and résumé
 **Name:**
