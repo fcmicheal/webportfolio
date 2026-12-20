@@ -5,6 +5,7 @@ summary: A private analytics dashboard for tracking portfolio projects and deliv
 date: 2026-10-18
 tags: [javascript, node, sqlite]
 featured: true
+type: web-app
 role: Full-stack developer
 stack: [javascript, node, sqlite, css]
 liveUrl: https://example.com/portfolio-dashboard

@@ -1,4 +1,4 @@
-import { mkdir, rm, writeFile, cp, access } from "node:fs/promises";
+import { mkdir, rm, writeFile, cp, access, stat, copyFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadProjects } from "./content/loadProjects.js";
@@ -6,19 +6,43 @@ import { createProjectIndex } from "./content/projectIndex.js";
 import { home } from "./render/pages/home.js";
 import { projectsIndex } from "./render/pages/projectsIndex.js";
 import { projectDetail } from "./render/pages/projectDetail.js";
+import { loadSite } from "./content/loadSite.js";
+import { about } from "./render/pages/about.js";
+import { projects as projectsPage } from "./render/pages/projects.js";
+import { ContentError } from "./lib/errors.js";
 
 export async function build(options = {}) {
   const projectsDir = options.projectsDir ?? options.contentDir ?? "content/projects";
   const publicDir = options.publicDir ?? "public";
+  const siteFile = options.siteFile ?? "content/site.json";
   const outDir = options.outDir ?? options.distDir ?? "dist";
 
   const projects = await loadProjects(projectsDir);
+  const site = await loadSite(siteFile);
   const index = createProjectIndex(projects);
   const sortedProjects = index.sortProjects("date");
 
+  const resumePath = options.resumePath ?? path.join(publicDir, "files", "resume.pdf");
+  let resumeStats;
+  try {
+    resumeStats = await stat(resumePath);
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      throw new ContentError("RESUME_MISSING", "Résumé PDF is missing", resumePath);
+    }
+    throw error;
+  }
+  if (!resumeStats.isFile()) {
+    throw new ContentError("RESUME_MISSING", "Résumé PDF is missing", resumePath);
+  }
+
+  const resumeSize = resumeStats.size;
+  const resumeKb = Math.round(resumeSize / 1024);
+
   const pages = [
-    { file: path.join(outDir, "index.html"), html: home(sortedProjects) },
-    { file: path.join(outDir, "projects", "index.html"), html: projectsIndex(sortedProjects) },
+    { file: path.join(outDir, "index.html"), html: home({ projects: sortedProjects, site, resumeSize: resumeKb }) },
+    { file: path.join(outDir, "projects", "index.html"), html: projectsPage(sortedProjects) },
+    { file: path.join(outDir, "about", "index.html"), html: about({ site, resumeSize: resumeKb }) },
   ];
   for (const project of sortedProjects) {
     pages.push({
@@ -43,6 +67,12 @@ export async function build(options = {}) {
       throw error;
     }
   }
+
+  await mkdir(path.join(outDir, "js"), { recursive: true });
+  await copyFile(
+    path.resolve("src", "shared", "filterProjects.js"),
+    path.join(outDir, "js", "filterProjects.js"),
+  );
 
   return outDir;
 }

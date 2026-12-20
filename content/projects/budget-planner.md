@@ -5,6 +5,7 @@ summary: A lightweight budgeting tool that helps students plan income and monthl
 date: 2026-09-05
 tags: [javascript, accessibility, css]
 featured: false
+type: web-app
 role: Solo developer
 stack: [javascript, css]
 liveUrl: https://example.com/budget-planner

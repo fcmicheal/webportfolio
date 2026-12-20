@@ -1,0 +1,40 @@
+{
+  "name": "Micheal Obebe",
+  "role": "Full-stack developer",
+  "tagline": "I build accessible, reliable software for the web.",
+  "about": "I am a developer who enjoys turning practical problems into clear, maintainable products. I focus on accessible interfaces, thoughtful APIs and dependable testing.",
+  "email": "micheal@example.com",
+  "url": "https://example.com",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/fcmicheal"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com"
+    }
+  ],
+  "skills": {
+    "strong": ["JavaScript", "HTML", "CSS", "Accessibility"],
+    "comfortable": ["Node.js", "SQL", "Git"],
+    "learning": ["TypeScript", "Web APIs"]
+  },
+  "experience": [
+    {
+      "company": "Independent",
+      "title": "Software Developer",
+      "start": "2025",
+      "end": null,
+      "summary": "Build and test accessible web applications from content and design through delivery."
+    }
+  ],
+  "education": [
+    {
+      "credential": "Computer Science",
+      "institution": "Example University",
+      "start": "2022",
+      "end": "2026"
+    }
+  ]
+}
