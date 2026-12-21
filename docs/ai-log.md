@@ -27,10 +27,10 @@ Fill in one entry per prompt, under the build it belongs to. If you send a secon
 - **What was wrong with it (or "nothing"), and what I changed:** Kept existing loaders and detail rendering intact, added Build 4 behavior through the existing build pipeline, and surfaced validation and résumé failures as explicit content errors.
 
 ## Build 5: Case studies, images and notes
-**Name:**
-- **What I asked:**
-- **What came back:**
-- **What was wrong with it (or "nothing"), and what I changed:**
+**Name:** Micheal Obebe
+- **What I asked:** Implement Build 5 case studies, safe code highlighting, measured images and a technical-notes section with RSS.
+- **What came back:** Added project template validation and detail details, related-project ranking, a dependency-free highlighter, PNG/SVG image sizing, note pages and reading time, an RSS feed, navigation, CSS token colours and Build 5 tests.
+- **What was wrong with it (or "nothing"), and what I changed:** Nothing significant remained. I kept the existing loader and build structure intact, updated the sample projects and older test fixtures for the case-study template, and fixed integration issues found during testing.
 
 ## Build 6: Contact form and a small backend
 **Name:**

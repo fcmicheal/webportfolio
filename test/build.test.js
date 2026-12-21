@@ -25,6 +25,34 @@ date: 2026-12-01
 tags: [javascript, css]
 featured: true
 ${extra}---
+ 
+## Overview
+
+Overview text.
+
+## Problem
+
+Problem text.
+
+## Solution
+
+Solution text.
+
+## Technical approach
+
+Approach text.
+
+## Challenges and what I learned
+
+Challenge text.
+
+## Results
+
+Result text.
+
+## Links
+
+Links text.
 `;
 
 test("V10: valid project produces home, project index and detail pages", async (t) => {

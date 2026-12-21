@@ -1,4 +1,6 @@
 import { escapeHtml } from "./escape.js";
+import { highlight } from "./highlight.js";
+import { imageTag } from "./images.js";
 
 function safeLink(href) {
   const value = href.trim();
@@ -18,7 +20,13 @@ function inlineMarkdown(text) {
 
   working = working.replace(/`([^`\n]+)`/g, (_match, code) => {
     const token = `\uE000${tokens.length}\uE001`;
-    tokens.push(`<code>${code}</code>`);
+    tokens.push(`<code>${escapeHtml(code)}</code>`);
+    return token;
+  });
+
+  working = working.replace(/!\[([^\]\n]*)\]\(([^)\s]+)\)/g, (_match, alt, src) => {
+    const token = `\uE000${tokens.length}\uE001`;
+    tokens.push(imageTag({ src, alt }));
     return token;
   });
 
@@ -39,7 +47,15 @@ function inlineMarkdown(text) {
     .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
     .replace(/_([^_\n]+)_/g, "<em>$1</em>");
 
-  return working.replace(/\uE000(\d+)\uE001/g, (_match, index) => tokens[Number(index)]);
+  return working
+    .split(/(\uE000\d+\uE001)/)
+    .map((part) => {
+      const match = /^\uE000(\d+)\uE001$/.exec(part);
+      return match ? tokens[Number(match[1])] : escapeHtml(part);
+    })
+    .join("")
+    .replace(/&lt;(strong|em)&gt;/g, "<$1>")
+    .replace(/&lt;\/(strong|em)&gt;/g, "</$1>");
 }
 
 function listMarker(line) {
@@ -93,8 +109,7 @@ export function markdownToHtml(markdown) {
     return "";
   }
 
-  const escaped = escapeHtml(markdown);
-  const lines = escaped.replace(/\r\n?/g, "\n").split("\n");
+  const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
   const output = [];
   let index = 0;
 
@@ -106,6 +121,8 @@ export function markdownToHtml(markdown) {
     }
 
     if (/^(```|~~~)/.test(line.trim())) {
+      const fence = /^(```|~~~)\s*([^\s]*)/.exec(line.trim());
+      const language = fence?.[2] ?? "";
       index += 1;
       const codeLines = [];
       while (index < lines.length && !/^(```|~~~)/.test(lines[index].trim())) {
@@ -115,7 +132,7 @@ export function markdownToHtml(markdown) {
       if (index < lines.length) {
         index += 1;
       }
-      output.push(`<pre><code>${codeLines.join("\n")}</code></pre>`);
+      output.push(`<pre><code>${language ? highlight(codeLines.join("\n"), language) : escapeHtml(codeLines.join("\n"))}</code></pre>`);
       continue;
     }
 
@@ -127,10 +144,10 @@ export function markdownToHtml(markdown) {
       continue;
     }
 
-    if (line.trim().startsWith("&gt;")) {
+    if (line.trim().startsWith(">")) {
       const quoteLines = [];
-      while (index < lines.length && lines[index].trim().startsWith("&gt;")) {
-        quoteLines.push(lines[index].trim().replace(/^&gt;\s?/, ""));
+      while (index < lines.length && lines[index].trim().startsWith(">")) {
+        quoteLines.push(lines[index].trim().replace(/^>\s?/, ""));
         index += 1;
       }
       output.push(`<blockquote>${markdownToHtml(quoteLines.join("\n"))}</blockquote>`);
@@ -149,7 +166,7 @@ export function markdownToHtml(markdown) {
     while (index < lines.length && lines[index].trim() !== "") {
       if (/^(#{1,4})\s+/.test(lines[index]) ||
           /^(```|~~~)/.test(lines[index].trim()) ||
-          lines[index].trim().startsWith("&gt;") ||
+          lines[index].trim().startsWith(">") ||
           listMarker(lines[index])) {
         break;
       }
