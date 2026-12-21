@@ -10,15 +10,21 @@ import { loadSite } from "./content/loadSite.js";
 import { about } from "./render/pages/about.js";
 import { projects as projectsPage } from "./render/pages/projects.js";
 import { ContentError } from "./lib/errors.js";
+import { loadNotes } from "./content/loadNotes.js";
+import { notesIndex } from "./render/pages/notesIndex.js";
+import { noteDetail } from "./render/pages/noteDetail.js";
+import { feedXml } from "./render/feed.js";
 
 export async function build(options = {}) {
   const projectsDir = options.projectsDir ?? options.contentDir ?? "content/projects";
   const publicDir = options.publicDir ?? "public";
   const siteFile = options.siteFile ?? "content/site.json";
   const outDir = options.outDir ?? options.distDir ?? "dist";
+  const notesDir = options.notesDir ?? "content/notes";
 
   const projects = await loadProjects(projectsDir);
   const site = await loadSite(siteFile);
+  const notes = await loadNotes(notesDir);
   const index = createProjectIndex(projects);
   const sortedProjects = index.sortProjects("date");
 
@@ -43,11 +49,19 @@ export async function build(options = {}) {
     { file: path.join(outDir, "index.html"), html: home({ projects: sortedProjects, site, resumeSize: resumeKb }) },
     { file: path.join(outDir, "projects", "index.html"), html: projectsPage(sortedProjects) },
     { file: path.join(outDir, "about", "index.html"), html: about({ site, resumeSize: resumeKb }) },
+    { file: path.join(outDir, "notes", "index.html"), html: notesIndex(notes) },
+    { file: path.join(outDir, "notes", "feed.xml"), html: feedXml(notes, site) },
   ];
   for (const project of sortedProjects) {
     pages.push({
       file: path.join(outDir, "projects", project.slug, "index.html"),
-      html: projectDetail(project),
+      html: projectDetail(project, sortedProjects),
+    });
+  }
+  for (const note of notes) {
+    pages.push({
+      file: path.join(outDir, "notes", note.slug, "index.html"),
+      html: noteDetail(note),
     });
   }
 

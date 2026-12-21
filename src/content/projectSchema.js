@@ -25,7 +25,7 @@ function isRealDate(value) {
   return day <= monthLengths[month - 1];
 }
 
-export function validateProject(data, filename) {
+export function validateProject(data, filename, body) {
   if (typeof filename !== "string" || filename === "") {
     throw new ContentError("VALIDATION", "Project filename must be a non-empty string", "unknown");
   }
@@ -108,6 +108,27 @@ export function validateProject(data, filename) {
   }
   if (Object.hasOwn(data, "coverAlt") && (typeof data.coverAlt !== "string" || data.coverAlt.trim() === "")) {
     fail(filename, "coverAlt must be a non-empty string");
+  }
+
+  if (typeof body === "string") {
+    const required = [
+      "Overview",
+      "Problem",
+      "Solution",
+      "Technical approach",
+      "Challenges and what I learned",
+      "Results",
+      "Links",
+    ];
+    const headings = [...body.matchAll(/^##\s+(.+?)\s*$/gm)].map((match) => match[1].trim());
+    for (let index = 0; index < required.length; index += 1) {
+      if (!headings.includes(required[index])) {
+        fail(filename, `Missing project heading: ${required[index]}`);
+      }
+      if (headings[index] !== required[index]) {
+        fail(filename, `Project heading is misspelled or out of order: ${required[index]} (found ${headings[index] ?? "a missing heading"})`);
+      }
+    }
   }
 
   return Object.freeze({

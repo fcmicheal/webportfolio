@@ -83,6 +83,34 @@ summary: Test summary
 date: 2026-01-01
 tags: [javascript]
 ---
+ 
+## Overview
+
+Overview.
+
+## Problem
+
+Problem.
+
+## Solution
+
+Solution.
+
+## Technical approach
+
+Approach.
+
+## Challenges and what I learned
+
+Challenges.
+
+## Results
+
+Results.
+
+## Links
+
+Links.
 `, "utf8");
 
   await assert.rejects(build({ contentDir, publicDir, outDir }), (error) => error.code === "RESUME_MISSING");
@@ -106,6 +134,34 @@ summary: Test summary
 date: 2026-01-01
 tags: [javascript]
 ---
+ 
+## Overview
+
+Overview.
+
+## Problem
+
+Problem.
+
+## Solution
+
+Solution.
+
+## Technical approach
+
+Approach.
+
+## Challenges and what I learned
+
+Challenges.
+
+## Results
+
+Results.
+
+## Links
+
+Links.
 `, "utf8");
   await build({ contentDir, publicDir, outDir: path.join(root, "dist") });
   const html = await readFile(path.join(root, "dist", "index.html"), "utf8");

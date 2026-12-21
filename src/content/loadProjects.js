@@ -34,7 +34,7 @@ export async function loadProjects(directory = "content/projects") {
     }
 
     const { data, body } = parseFrontMatter(text, filename);
-    const project = validateProject(data, filename);
+    const project = validateProject(data, filename, body);
 
     if (slugs.has(project.slug)) {
       throw new ContentError(

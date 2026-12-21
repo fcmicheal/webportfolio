@@ -22,6 +22,7 @@ export function pageShell({ title, description = "", body = "", extraScripts = "
       <nav class="site-menu" id="site-menu" data-menu data-open="false" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/projects/">Projects</a>
+        <a href="/notes/">Notes</a>
         <a href="/about/">About</a>
         <button class="button" type="button" data-theme-toggle>Theme</button>
       </nav>
