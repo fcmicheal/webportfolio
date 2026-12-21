@@ -27,8 +27,8 @@ Check your version with `node --version`. There is nothing to install: the proje
 ## Getting started
 
 ```bash
-git clone <your-repository-url>
-cd <your-repository-folder>
+git clone https://github.com/fcmicheal/webportfolio.git
+cd webportfolio
 npm run dev
 ```
 
