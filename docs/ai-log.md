@@ -31,6 +31,11 @@ Fill in one entry per prompt, under the build it belongs to. If you send a secon
 - **What came back:** Updated the design tokens and all shared CSS, plus the home, projects, about, project detail and note templates, to use a modern glass-style visual system with refined cards, navigation, hero sections, filters and call-to-action panels.
 - **What was wrong with it (or "nothing"), and what I changed:** The redesign remained within the existing templates and build pipeline. I verified the full test suite and rebuilt the generated site; all 34 tests passed and the build completed successfully. No rule or existing feature required replacement.
 
+### Prompt 3
+- **What I asked:** Make the animated success overlay work in light mode as well as dark mode.
+- **What came back:** Added explicit light-theme styles for the fullscreen success overlay, card, heading, supporting text, success icon, checkmark, and countdown progress bar.
+- **What was wrong with it (or "nothing"), and what I changed:** The animation already worked in dark mode, but it retained dark-overlay styling in light mode. I separated the theme styles so light mode uses a soft light background and high-contrast text while preserving the existing animated checkmark and 10-second countdown. I rebuilt the site and ran the full test suite; all 42 tests passed.
+
 ## Build 5: Case studies, images and notes
 **Name:** Micheal Obebe
 - **What I asked:** Implement Build 5 case studies, safe code highlighting, measured images and a technical-notes section with RSS.
@@ -38,10 +43,10 @@ Fill in one entry per prompt, under the build it belongs to. If you send a secon
 - **What was wrong with it (or "nothing"), and what I changed:** Nothing significant remained. I kept the existing loader and build structure intact, updated the sample projects and older test fixtures for the case-study template, and fixed integration issues found during testing.
 
 ## Build 6: Contact form and a small backend
-**Name:**
-- **What I asked:**
-- **What came back:**
-- **What was wrong with it (or "nothing"), and what I changed:**
+**Name:** Micheal Obebe
+- **What I asked:** Implement the Build 6 contact form, domain validation, honeypot, sliding-window rate limiting, JSON API, file-backed message storage, accessible browser behavior and automated tests.
+- **What came back:** Added contact page rendering and frontend behavior, server API routing and JSON body handling, domain/service/repository modules, plain-text JSONL storage, and Build 6 tests.
+- **What was wrong with it (or "nothing"), and what I changed:** Kept existing static serving behavior and build output intact. Added Build 6 behavior through existing server and build layers, and verified the implementation with the full Node test suite.
 
 ## Build 7: Accessibility, SEO and a 404 page
 **Name:**

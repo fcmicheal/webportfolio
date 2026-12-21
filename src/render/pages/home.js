@@ -27,13 +27,19 @@ export function home(projectsOrData, siteOrResumeSize) {
     title: site.name ? `${site.name} - Developer Portfolio` : "Developer Portfolio",
     description: site.tagline || "Selected software development projects",
     body: `    <section class="hero">
-      <p class="eyebrow">Portfolio / 2026</p>
-      <h1>${escapeHtml(site.name || "Developer Portfolio")}</h1>
-      <p class="hero__role">${escapeHtml(site.role || "Software developer")}</p>
-      ${site.tagline ? `<p class="hero__tagline">${escapeHtml(site.tagline)}</p>` : ""}
-      <div class="hero__actions">
-        <a class="button button--primary" href="/projects/">View projects <span aria-hidden="true">↗</span></a>
-        <a class="button" href="mailto:${escapeHtml(site.email || "")}">Contact me</a>
+      <div class="hero__content">
+        <p class="eyebrow">Portfolio / 2026</p>
+        <h1>${escapeHtml(site.name || "Developer Portfolio")}</h1>
+        <p class="hero__role">${escapeHtml(site.role || "Software developer")}</p>
+        ${site.tagline ? `<p class="hero__tagline">${escapeHtml(site.tagline)}</p>` : ""}
+        <div class="hero__actions">
+          <a class="button button--primary" href="/projects/">View projects <span aria-hidden="true">↗</span></a>
+          <a class="button" href="mailto:${escapeHtml(site.email || "")}">Contact me</a>
+        </div>
+      </div>
+      <div class="hero__portrait" role="img" aria-label="${escapeHtml(site.name || "Developer Portfolio")} profile">
+        <span class="hero__portrait-ring" aria-hidden="true"></span>
+        <span class="hero__monogram" aria-hidden="true">${escapeHtml((site.name || "MO").split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase())}</span>
       </div>
     </section>
     <section aria-label="Selected projects">
