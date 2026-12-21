@@ -5,16 +5,20 @@
 }
 
 html {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.5;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  line-height: 1.65;
   background: var(--color-background);
   color: var(--color-text);
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-width: 0;
-  background: var(--color-background);
+  background:
+    radial-gradient(circle at 8% 5%, var(--color-glow), transparent 24rem),
+    radial-gradient(circle at 92% 18%, rgba(52, 211, 153, 0.10), transparent 20rem),
+    var(--color-background);
   color: var(--color-text);
   font-size: var(--font-size-base);
 }
@@ -26,9 +30,11 @@ img {
 
 a {
   color: var(--color-accent);
-  text-decoration-thickness: 0.0625rem;
-  text-underline-offset: 0.125rem;
+  text-decoration: none;
+  text-underline-offset: 0.2rem;
 }
+
+a:hover { text-decoration: underline; }
 
 button,
 a {
@@ -49,14 +55,18 @@ ol {
   margin-top: 0;
 }
 
+h1, h2, h3 {
+  letter-spacing: -0.035em;
+}
+
 h1 {
   font-size: var(--font-size-3xl);
-  line-height: 1.1;
+  line-height: 0.98;
 }
 
 h2 {
   font-size: var(--font-size-2xl);
-  line-height: 1.15;
+  line-height: 1.08;
 }
 
 h3 {

@@ -16,6 +16,6 @@ export function notesIndex(notes = []) {
   return pageShell({
     title: "Notes",
     description: "Technical notes and project write-ups",
-    body: `    <h1>Notes</h1>\n    <section class="project-grid" aria-label="Notes">\n${items}\n    </section>`,
+    body: `    <header class="page-intro"><p class="eyebrow">Field notes</p><h1>Notes</h1><p>Ideas, experiments and lessons from the work.</p></header>\n    <section class="project-grid" aria-label="Notes">\n${items}\n    </section>`,
   });
 }
