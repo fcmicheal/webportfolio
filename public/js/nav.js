@@ -26,3 +26,10 @@ if (button && menu) {
     link.addEventListener("click", () => closeMenu());
   });
 }
+
+document.body.classList.add("page-enter");
+window.addEventListener("load", () => {
+  window.requestAnimationFrame(() => {
+    document.body.classList.add("page-entered");
+  });
+});

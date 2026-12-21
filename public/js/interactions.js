@@ -1,33 +1,9 @@
-const finePointer = window.matchMedia("(pointer: fine)").matches;
-
-if (finePointer) {
-  const glow = document.createElement("span");
-  glow.className = "cursor-glow";
-  document.body.append(glow);
-
-  let pointerX = window.innerWidth / 2;
-  let pointerY = window.innerHeight / 2;
-  let glowX = pointerX;
-  let glowY = pointerY;
-
-  window.addEventListener("pointermove", (event) => {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-  }, { passive: true });
-
-  function animateGlow() {
-    glowX += (pointerX - glowX) * 0.12;
-    glowY += (pointerY - glowY) * 0.12;
-    glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
-    window.requestAnimationFrame(animateGlow);
-  }
-
-  window.requestAnimationFrame(animateGlow);
-}
-
 const revealTargets = document.querySelectorAll(".card, .glass-panel, .page-intro, .cta");
 if ("IntersectionObserver" in window) {
-  revealTargets.forEach((target) => target.classList.add("reveal-on-scroll"));
+  revealTargets.forEach((target, index) => {
+    target.classList.add("reveal-on-scroll");
+    target.classList.add(index % 2 === 0 ? "slide-from-left" : "slide-from-right");
+  });
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {

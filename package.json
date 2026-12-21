@@ -21,6 +21,7 @@
     "demo": "node scripts/demo.js",
     "benchmark": "node scripts/benchmark-lookup.js",
     "build": "node src/build.js",
+    "audit": "node scripts/audit.js",
     "dev": "npm run build && node src/http/devServer.js",
     "test": "node --test"
   }

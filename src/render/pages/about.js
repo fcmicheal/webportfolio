@@ -21,7 +21,9 @@ export function about(siteOrData, resumeSize) {
 
   return pageShell({
     title: data.name ? `About ${data.name}` : "About",
-    description: data.tagline || "About the developer",
+    description: data.tagline ? `${data.tagline}. Learn about my skills, experience and development approach.` : "Learn about the developer, skills, experience and approach to building useful software.",
+    path: "/about/",
+    currentPath: "/about/",
     body: `    <header class="page-intro"><p class="eyebrow">About</p><h1>About ${escapeHtml(data.name || "the developer")}</h1></header>
     <section class="about-grid">
       <div class="glass-panel"><p class="eyebrow">My story</p><h2>Building for real people.</h2><p>${escapeHtml(data.about || "")}</p></div>

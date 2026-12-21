@@ -8,6 +8,7 @@ export function home(projectsOrData, siteOrResumeSize) {
     siteOrResumeSize && typeof siteOrResumeSize === "object" && !Object.hasOwn(siteOrResumeSize, "resumeSize") ? siteOrResumeSize : {}
   );
   const resumeSize = data.resumeSize ?? (siteOrResumeSize && typeof siteOrResumeSize === "object" ? siteOrResumeSize.resumeSize : null);
+  const structuredData = data.structuredData ? `  <script type="application/ld+json">${data.structuredData}</script>` : "";
   const featured = [...projects]
     .filter((project) => project.featured)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))
@@ -25,7 +26,15 @@ export function home(projectsOrData, siteOrResumeSize) {
 
   return pageShell({
     title: site.name ? `${site.name} - Developer Portfolio` : "Developer Portfolio",
-    description: site.tagline || "Selected software development projects",
+    description: (() => {
+      const text = String(site.tagline ?? "").trim();
+      return text.length >= 50
+        ? text
+        : "Selected software development projects and practical engineering case studies.";
+    })(),
+    path: "/",
+    currentPath: "/",
+    extraScripts: structuredData,
     body: `    <section class="hero">
       <div class="hero__content">
         <p class="eyebrow">Portfolio / 2026</p>

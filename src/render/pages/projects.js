@@ -20,7 +20,9 @@ export function projects(projectsOrData) {
 
   return pageShell({
     title: "Projects",
-    description: "Search and filter software development projects",
+    description: "Search and filter software development projects, case studies and technical work.",
+    path: "/projects/",
+    currentPath: "/projects/",
     body: `    <header class="page-intro"><p class="eyebrow">Selected work</p><h1>Projects</h1><p>Interfaces, systems and tools built with care.</p></header>
     <form class="filters" role="search" data-project-filters>
       <div>

@@ -15,9 +15,15 @@ export function projectDetail(project, all = []) {
   const cover = project.cover
     ? imageTag({ src: project.cover, alt: project.coverAlt, eager: true })
     : "";
+  const summary = String(project.summary ?? "").trim();
+  const description = summary.length >= 50
+    ? summary
+    : `${summary || "Explore this software development project"}. Read its goals, implementation, results and key lessons.`;
   return pageShell({
     title: project.title,
-    description: project.summary,
+    description,
+    path: `/projects/${encodeURIComponent(project.slug)}/`,
+    currentPath: "/projects/",
     body: `    <article class="article-body">
       <header class="page-intro"><p class="eyebrow">${project.type ? escapeHtml(project.type) : "Project"}</p><h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(project.summary)}</p></header>
       ${cover}
