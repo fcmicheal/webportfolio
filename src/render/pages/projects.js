@@ -10,18 +10,18 @@ export function projects(projectsOrData) {
     const title = escapeHtml(project.title);
     const summary = escapeHtml(project.summary);
     const stack = (project.stack ?? []).join(" ");
-    return `    <article class="card" data-project-card data-title="${title}" data-summary="${summary}" data-stack="${escapeHtml(stack)}"${project.type ? ` data-type="${escapeHtml(project.type)}"` : ""}>
+    return `    <article class="card project-card" data-project-card data-title="${title}" data-summary="${summary}" data-stack="${escapeHtml(stack)}"${project.type ? ` data-type="${escapeHtml(project.type)}"` : ""}>
       <h2><a href="/projects/${encodeURIComponent(project.slug)}/">${title}</a></h2>
       <p>${summary}</p>
       ${project.type ? `<p class="tag">${escapeHtml(project.type)}</p>` : ""}
-      <ul>${(project.tags ?? []).map((tag) => `<li class="tag" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</li>`).join("")}</ul>
+      <ul class="tag-list">${(project.tags ?? []).map((tag) => `<li class="tag" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</li>`).join("")}</ul>
     </article>`;
   }).join("\n");
 
   return pageShell({
     title: "Projects",
     description: "Search and filter software development projects",
-    body: `    <h1>Projects</h1>
+    body: `    <header class="page-intro"><p class="eyebrow">Selected work</p><h1>Projects</h1><p>Interfaces, systems and tools built with care.</p></header>
     <form class="filters" role="search" data-project-filters>
       <div>
         <label for="project-search">Search projects</label>

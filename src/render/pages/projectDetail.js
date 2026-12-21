@@ -18,8 +18,8 @@ export function projectDetail(project, all = []) {
   return pageShell({
     title: project.title,
     description: project.summary,
-    body: `    <article>
-      <h1>${escapeHtml(project.title)}</h1>
+    body: `    <article class="article-body">
+      <header class="page-intro"><p class="eyebrow">${project.type ? escapeHtml(project.type) : "Project"}</p><h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(project.summary)}</p></header>
       ${cover}
       <dl class="project-details">${details.join("")}</dl>
       <ul>${project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>

@@ -26,6 +26,11 @@ Fill in one entry per prompt, under the build it belongs to. If you send a secon
 - **What came back:** Added site content validation, project types and filtering, the three page renderers, a browser project filter, résumé handling, and automated tests.
 - **What was wrong with it (or "nothing"), and what I changed:** Kept existing loaders and detail rendering intact, added Build 4 behavior through the existing build pipeline, and surfaced validation and résumé failures as explicit content errors.
 
+### Prompt 2
+- **What I asked:** Replace the old-fashioned Build 4 appearance with a modern portfolio frontend using polished typography, contemporary colours, glass effects, responsive layouts and interactive hover and theme states across the site.
+- **What came back:** Updated the design tokens and all shared CSS, plus the home, projects, about, project detail and note templates, to use a modern glass-style visual system with refined cards, navigation, hero sections, filters and call-to-action panels.
+- **What was wrong with it (or "nothing"), and what I changed:** The redesign remained within the existing templates and build pipeline. I verified the full test suite and rebuilt the generated site; all 34 tests passed and the build completed successfully. No rule or existing feature required replacement.
+
 ## Build 5: Case studies, images and notes
 **Name:** Micheal Obebe
 - **What I asked:** Implement Build 5 case studies, safe code highlighting, measured images and a technical-notes section with RSS.
