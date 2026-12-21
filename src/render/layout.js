@@ -28,6 +28,7 @@ export function pageShell({ title, description = "", body = "", extraScripts = "
         <a href="/projects/">Projects</a>
         <a href="/notes/">Notes</a>
         <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
         <button class="button" type="button" data-theme-toggle aria-label="Switch theme">Theme</button>
       </nav>
     </div>
@@ -42,6 +43,7 @@ ${body}
   </footer>
   <script type="module" src="/js/nav.js"></script>
   <script type="module" src="/js/theme-toggle.js"></script>
+  <script type="module" src="/js/interactions.js"></script>
 ${extraScripts}
 </body>
 </html>

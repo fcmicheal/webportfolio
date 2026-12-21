@@ -14,6 +14,7 @@ import { loadNotes } from "./content/loadNotes.js";
 import { notesIndex } from "./render/pages/notesIndex.js";
 import { noteDetail } from "./render/pages/noteDetail.js";
 import { feedXml } from "./render/feed.js";
+import { contact } from "./render/pages/contact.js";
 
 export async function build(options = {}) {
   const projectsDir = options.projectsDir ?? options.contentDir ?? "content/projects";
@@ -51,6 +52,7 @@ export async function build(options = {}) {
     { file: path.join(outDir, "about", "index.html"), html: about({ site, resumeSize: resumeKb }) },
     { file: path.join(outDir, "notes", "index.html"), html: notesIndex(notes) },
     { file: path.join(outDir, "notes", "feed.xml"), html: feedXml(notes, site) },
+    { file: path.join(outDir, "contact", "index.html"), html: contact({ site }) },
   ];
   for (const project of sortedProjects) {
     pages.push({

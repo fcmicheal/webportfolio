@@ -13,3 +13,17 @@ export class ContentError extends Error {
     this.file = file;
   }
 }
+
+export class DomainError extends Error {
+  constructor(code, message, fields = undefined) {
+    if (typeof code !== "string" || typeof message !== "string") {
+      throw new TypeError("DomainError requires string code and message values");
+    }
+    super(message);
+    this.name = "DomainError";
+    this.code = code;
+    if (fields !== undefined) {
+      this.fields = fields;
+    }
+  }
+}
