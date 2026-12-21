@@ -15,7 +15,9 @@ export function notesIndex(notes = []) {
     </article>`).join("\n");
   return pageShell({
     title: "Notes",
-    description: "Technical notes and project write-ups",
+    description: "Read technical notes and project write-ups about accessible, reliable software development.",
+    path: "/notes/",
+    currentPath: "/notes/",
     body: `    <header class="page-intro"><p class="eyebrow">Field notes</p><h1>Notes</h1><p>Ideas, experiments and lessons from the work.</p></header>\n    <section class="project-grid" aria-label="Notes">\n${items}\n    </section>`,
   });
 }

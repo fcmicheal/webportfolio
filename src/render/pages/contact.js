@@ -9,7 +9,9 @@ export function contact(siteOrData) {
 
   return pageShell({
     title: "Contact",
-    description: "Send a message",
+    description: "Send a message to the developer to discuss a project, role or useful collaboration.",
+    path: "/contact/",
+    currentPath: "/contact/",
     body: `    <header class="page-intro"><p class="eyebrow">Contact</p><h1>Let us talk</h1></header>
     <form class="contact-form" id="contact-form" action="/api/contact" method="post" novalidate>
       <div class="contact-field">

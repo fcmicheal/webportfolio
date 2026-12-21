@@ -49,10 +49,10 @@ Fill in one entry per prompt, under the build it belongs to. If you send a secon
 - **What was wrong with it (or "nothing"), and what I changed:** Kept existing static serving behavior and build output intact. Added Build 6 behavior through existing server and build layers, and verified the implementation with the full Node test suite.
 
 ## Build 7: Accessibility, SEO and a 404 page
-**Name:**
-- **What I asked:**
-- **What came back:**
-- **What was wrong with it (or "nothing"), and what I changed:**
+**Name:** Micheal Obebe
+- **What I asked:** Implement Build 7 accessibility, HTML auditing, contrast checks, page metadata, sitemap and robots output, JSON-LD, and a 404 page while preserving the existing site.
+- **What came back:** Added a dependency-free HTML tokenizer and audit checks, contrast utilities and tests, skip-link and reduced-motion behavior, page metadata and canonical/social tags, sitemap and robots generation, structured data on the home page, a 404 template and server handling, and Build 7 tests.
+- **What was wrong with it (or "nothing"), and what I changed:** The first audit run found that the tokenizer treated the HTML doctype as an unterminated comment, and a Markdown H1 in the note body created two H1 elements. I corrected declaration handling in the tokenizer and demoted the note body H1 to H2. I then rebuilt the site and the final audit passed.
 
 ## Build 8: Performance, link checks, private analytics, test suite
 **Name:**

@@ -233,8 +233,14 @@ export function createDevServer(options = {}) {
 
     const candidate = resolveRequestPath(request.url ?? "/", distDir);
     if (!candidate) {
-      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      response.end(request.method === "HEAD" ? undefined : "404 Not Found");
+      try {
+        const notFound = await readFile(path.join(distDir, "404.html"));
+        response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+        response.end(request.method === "HEAD" ? undefined : notFound);
+      } catch (_error) {
+        response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        response.end(request.method === "HEAD" ? undefined : "404 Not Found");
+      }
       return;
     }
 
@@ -258,8 +264,14 @@ export function createDevServer(options = {}) {
       response.writeHead(200, { "Content-Type": contentType(filePath) });
       response.end(request.method === "HEAD" ? undefined : data);
     } catch (_error) {
-      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      response.end(request.method === "HEAD" ? undefined : "404 Not Found");
+      try {
+        const notFound = await readFile(path.join(distDir, "404.html"));
+        response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+        response.end(request.method === "HEAD" ? undefined : notFound);
+      } catch (_readError) {
+        response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        response.end(request.method === "HEAD" ? undefined : "404 Not Found");
+      }
     }
   });
 }
